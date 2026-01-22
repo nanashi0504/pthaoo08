@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yearbook Invitation</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- 1. THIẾT LẬP CHUNG --- */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #5a7b9c; /* Màu xanh nền */
+            background-image: url("https://www.transparenttextures.com/patterns/concrete-wall.png"); /* Vân nền */
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: 'Cinzel', serif;
+        }
+
+        #app-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: filter 0.5s ease;
+        }
+
+        /* Chữ nền to phía sau */
+        .bg-text {
+            position: absolute;
+            top: 5%;
+            width: 100%;
+            text-align: center;
+            font-family: 'Great Vibes', cursive;
+            font-size: 15vw;
+            color: rgba(255, 255, 255, 0.15);
+            pointer-events: none;
+            z-index: 0;
+            transition: all 1s ease;
+        }
+
+        /* --- 2. PHONG BÌ (SCENE 1) --- */
+        .envelope-container {
+            position: absolute;
+            z-index: 10;
+            cursor: pointer;
+            transition: transform 0.8s ease, opacity 0.8s ease;
+            text-align: center;
+        }
+
+        .envelope {
+            width: 350px;
+            height: 240px;
+            background-color: #fdfbf7;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .envelope::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            border-left: 175px solid transparent;
+            border-right: 175px solid transparent;
+            border-top: 130px solid #f0ebe0;
+            z-index: 2;
+            transform-origin: top;
+            transition: transform 0.5s;
+        }
+
+        .wax-seal {
+            width: 60px; height: 60px;
+            background-color: #e5989b;
+            border-radius: 50%;
+            position: absolute;
+            z-index: 3;
+            top: 40%;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+            display: flex; justify-content: center; align-items: center;
+            font-size: 30px; color: #fff; border: 2px solid #dbaeb1;
+        }
+        
+        .click-hint {
+            margin-top: 20px; color: #fff; font-family: 'Great Vibes', cursive; font-size: 24px;
+            animation: pulse 1.5s infinite;
+        }
+
+        /* --- 3. TẤM THIỆP (SCENE 2) --- */
+        .invitation-card {
+            width: 360px; /* Đã chỉnh nhỏ lại một chút cho cân đối */
+            height: 520px;
+            background-color: #fff;
+            position: absolute;
+            z-index: 5;
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: center;
+            /* Hiệu ứng giấy rách */
+            clip-path: polygon(1% 1%, 5% 0%, 10% 2%, 15% 0%, 20% 1%, 25% 0%, 30% 2%, 35% 0%, 40% 1%, 45% 0%, 50% 2%, 55% 0%, 60% 1%, 65% 0%, 70% 2%, 75% 0%, 80% 1%, 85% 0%, 90% 2%, 95% 0%, 100% 1%, 99% 5%, 100% 10%, 99% 15%, 100% 20%, 99% 25%, 100% 30%, 99% 35%, 100% 40%, 99% 45%, 100% 50%, 99% 55%, 100% 60%, 99% 65%, 100% 70%, 99% 75%, 100% 80%, 99% 85%, 100% 90%, 99% 95%, 100% 100%, 95% 99%, 90% 100%, 85% 99%, 80% 100%, 75% 99%, 70% 100%, 65% 99%, 60% 100%, 55% 99%, 50% 100%, 45% 99%, 40% 100%, 35% 99%, 30% 100%, 25% 99%, 20% 100%, 15% 99%, 10% 100%, 5% 99%, 0% 100%, 1% 95%, 0% 90%, 1% 85%, 0% 80%, 1% 75%, 0% 70%, 1% 65%, 0% 60%, 1% 55%, 0% 50%, 1% 45%, 0% 40%, 1% 35%, 0% 30%, 1% 25%, 0% 20%, 1% 15%, 0% 10%, 1% 5%);
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.2);
+            opacity: 0;
+            transform: scale(0.5);
+            transition: all 1s ease;
+            display: flex; flex-direction: column; justify-content: center;
+        }
+
+        .card-border {
+            border: 2px solid #a3b1c6;
+            border-radius: 10px; height: 100%; padding: 10px; position: relative;
+        }
+
+        /* Typography cho Thiệp (Chữ sát nhau) */
+        .text-yearbook { 
+            font-family: 'Great Vibes', cursive; 
+            font-size: 50px; 
+            color: #2c3e50; 
+            margin: -10px 0; 
+            letter-spacing: -1px; /* Chữ sát lại */
+        }
+        
+        .text-name { 
+            font-size: 28px; 
+            text-transform: uppercase; 
+            color: #5a7b9c; 
+            margin-top: 10px; 
+            font-weight: bold; 
+            border-bottom: 2px solid #a3b1c6; 
+            display: inline-block; 
+            padding-bottom: 5px;
+            letter-spacing: -1px; /* Chữ sát lại */
+        }
+        
+        .date-box { 
+            font-size: 32px; 
+            font-weight: bold; 
+            color: #5a7b9c; 
+            margin: 20px 0; 
+            text-shadow: 2px 2px 0px #a3b1c6;
+            letter-spacing: -2px; /* Số sát lại */
+        }
+
+        /* --- 4. DẢI ẢNH (SCENE 3) --- */
+        .photo-strip {
+            position: absolute;
+            right: -300px;
+            top: 50%;
+            transform: translateY(-50%) rotate(5deg);
+            width: 250px;
+            background-color: #fff;
+            padding: 15px 15px 40px 15px;
+            box-shadow: 5px 5px 20px rgba(0,0,0,0.3);
+            z-index: 4;
+            opacity: 0;
+            transition: all 1s ease;
+        }
+
+        .photo-placeholder { width: 100%; height: 160px; background-color: #ddd; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .photo-placeholder img { width: 100%; height: 100%; object-fit: cover; }
+        .tape { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); width: 80px; height: 25px; background-color: rgba(255, 255, 255, 0.6); border-left: 1px dotted #ccc; border-right: 1px dotted #ccc; }
+
+        /* --- 5. RSVP POPUP (SCENE 4 - ĐÃ CHỈNH FONT SANG TRỌNG) --- */
+        .rsvp-layer {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            display: flex; justify-content: center; align-items: center;
+            z-index: 100;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            backdrop-filter: blur(5px);
+            background-color: rgba(0,0,0,0.4);
+        }
+
+        .rsvp-ticket {
+            background-color: #fdfbf7;
+            width: 400px;
+            padding: 40px;
+            border-radius: 5px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            text-align: center;
+            position: relative;
+            transform: translateY(50px);
+            transition: transform 0.5s ease;
+            border: 1px solid #d4c59a;
+        }
+
+        .rsvp-ticket::before, .rsvp-ticket::after {
+            content: ""; position: absolute; top: 50%; width: 30px; height: 30px; background-color: #5a7b9c; border-radius: 50%; transform: translateY(-50%);
+        }
+        .rsvp-ticket::before { left: -15px; }
+        .rsvp-ticket::after { right: -15px; }
+
+        /* Tiêu đề BOARDING PASS - Font Playfair Display */
+        .rsvp-title { 
+            font-family: 'Playfair Display', serif; 
+            font-size: 34px; 
+            font-weight: 700; 
+            color: #2c3e50; 
+            margin-bottom: 10px; 
+            border-bottom: 2px dashed #a3b1c6; 
+            padding-bottom: 15px;
+            letter-spacing: 2px; /* Dãn chữ ra */
+            text-transform: uppercase;
+        }
+        
+        .rsvp-ticket p {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 18px; color: #666; margin-top: 20px;
+        }
+
+        input[type="text"] {
+            width: 80%; padding: 10px; margin: 20px 0;
+            border: none; border-bottom: 2px solid #5a7b9c;
+            background: transparent; 
+            font-family: 'Playfair Display', serif; font-size: 20px; font-weight: bold; color: #2c3e50;
+            text-align: center; outline: none;
+        }
+        input[type="text"]::placeholder {
+            font-family: 'Playfair Display', serif; font-style: italic; font-weight: normal; font-size: 16px;
+        }
+
+        .btn-confirm {
+            background-color: #2c3e50; color: #fff; border: none; padding: 12px 30px; 
+            font-family: 'Cinzel', serif; font-size: 16px; font-weight: 700; letter-spacing: 1px;
+            cursor: pointer; transition: 0.3s;
+        }
+        .btn-confirm:hover { background-color: #5a7b9c; }
+
+        .success-message { display: none; color: #27ae60; font-family: 'Playfair Display', serif; font-weight: bold; font-size: 22px; margin-top: 20px; }
+
+        /* --- NÚT ĐIỀU HƯỚNG --- */
+        .btn-next {
+            position: absolute; bottom: 30px; padding: 12px 40px;
+            border: 2px solid #fff; color: #fff; background: rgba(0,0,0,0.2);
+            cursor: pointer; font-family: 'Cinzel', serif; letter-spacing: 2px;
+            transition: 0.3s; z-index: 50; opacity: 0; pointer-events: none; border-radius: 30px;
+        }
+        .btn-next:hover { background: #fff; color: #5a7b9c; }
+
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+
+        /* --- LOGIC CHUYỂN CẢNH --- */
+        
+        /* Bước 2: Mở thư -> Hiện thiệp */
+        .step-2 .envelope-container { transform: scale(1.5); opacity: 0; pointer-events: none; }
+        .step-2 .invitation-card { opacity: 1; transform: scale(1); }
+        .step-2 .btn-next { opacity: 1; pointer-events: auto; }
+
+        /* Bước 3: Hiện ảnh (ĐÃ CHỈNH CHO SÁT VÀO THIỆP) */
+        .step-3 .invitation-card { 
+            transform: translateX(-150px); /* Dịch thiệp sang trái một chút */
+        }
+        .step-3 .photo-strip { 
+            right: 50%; 
+            margin-right: -250px; /* Số âm này càng nhỏ thì ảnh càng dính vào thiệp */
+            opacity: 1; 
+            transform: translateY(-50%) rotate(4deg); 
+        }
+
+        /* Bước 4: Hiện RSVP */
+        .show-rsvp .rsvp-layer { opacity: 1; pointer-events: auto; }
+        .show-rsvp .rsvp-ticket { transform: translateY(0); }
+        .show-rsvp .btn-next { display: none; }
+
+    </style>
+</head>
+<body>
+
+    <div class="bg-text">Yearbook</div>
+
+    <div id="app-container">
+        
+        <div class="envelope-container" onclick="nextStep()">
+            <div class="envelope"><div class="wax-seal">🌹</div></div>
+            <div class="click-hint">Chạm để mở thư</div>
+        </div>
+
+        <div class="invitation-card">
+            <div class="card-border">
+                <div style="font-size: 40px; color: #a3b1c6;">🎓</div>
+                <div style="font-size: 24px; letter-spacing: 0px; color: #5a7b9c; margin-top: 10px;">JOIN  MY </div>
+                
+                <div class="text-yearbook">Yearbook</div>
+                
+                <div class="text-name">Phuong Thao</div>
+                
+                <div class="date-box">25 | 01 | 2025</div>
+                
+                <div style="color: #7f8c8d; font-size: 14px; letter-spacing: 1px;">📍 LUONG VAN TUY HIGH SCHOOL</div>
+            </div>
+        </div>
+
+        <div class="photo-strip">
+            <div class="tape"></div>
+            <div class="photo-placeholder"><img src="..//img/IMG_6150.jpg" alt="Anh 1"></div>
+            <div class="photo-placeholder"><img src="..//img/a1.jpg" alt="Anh 2"></div>
+            <div style="text-align: right; font-size: 12px; margin-top: 5px; color: #888;">MEMORIES 2025</div>
+        </div>
+
+        <button class="btn-next" onclick="nextStep()" id="actionBtn">XEM KỶ NIỆM</button>
+
+    </div>
+
+    <div class="rsvp-layer" id="rsvpLayer">
+        <div class="rsvp-ticket">
+            <div class="rsvp-title">Dear!</div>
+            <p>Bạn đã sẵn sàng cho chuyến đi này chưa?</p>
+            
+            <input type="text" id="guestName" placeholder="Nhập tên của bạn...">
+            <br>
+            <button class="btn-confirm" onclick="confirmJoin()">XÁC NHẬN THAM GIA</button>
+
+            <div class="success-message" id="successMsg"></div>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        const container = document.getElementById('app-container');
+        const btn = document.getElementById('actionBtn');
+        const body = document.body;
+
+        function nextStep() {
+            if (currentStep === 1) {
+                // Mở thư -> Hiện thiệp
+                container.classList.add('step-2');
+                btn.innerText = "XEM KỶ NIỆM";
+                currentStep = 2;
+            } else if (currentStep === 2) {
+                // Hiện thiệp -> Hiện ảnh
+                container.classList.add('step-3');
+                btn.innerText = "ĐĂNG KÝ THAM GIA";
+                currentStep = 3;
+            } else if (currentStep === 3) {
+                // Hiện ảnh -> Hiện Form RSVP
+                body.classList.add('show-rsvp');
+                currentStep = 4;
+            }
+        }
+
+        function confirmJoin() {
+            const name = document.getElementById('guestName').value;
+            const msg = document.getElementById('successMsg');
+            const confirmBtn = document.querySelector('.btn-confirm');
+            const input = document.getElementById('guestName');
+            const subtext = document.querySelector('.rsvp-ticket p');
+
+            if(name.trim() === "") {
+                alert("Vui lòng nhập tên của bạn!");
+                return;
+            }
+
+            // Ẩn form và hiện lời chào
+            confirmBtn.style.display = 'none';
+            input.style.display = 'none';
+            subtext.style.display = 'none'; // Ẩn luôn dòng chữ nhỏ
+            
+            msg.style.display = 'block';
+            msg.innerText = "🎉 Chào " + name + "! Hẹn gặp bạn ngày 25/1!";
+        }
+    </script>
+</body>
+</html>
